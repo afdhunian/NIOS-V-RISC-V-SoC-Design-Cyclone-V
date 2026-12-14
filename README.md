@@ -54,7 +54,7 @@ Video tutorial ini menjelaskan proses perancangan SoC menggunakan prosesor NIOS-
 
 **Link Video Tutorial:**
 
-[Klik di sini untuk menonton video tutorial](MASUKKAN_LINK_VIDEO)
+[Klik di sini untuk menonton video tutorial](https://youtu.be/VhNwVoe7V5U)
 
 ## 6. File Percobaan
 
