@@ -96,6 +96,7 @@ Telkom University IC-Design Center.
 
 ---
 **Nama:** Muhamad Afdhu
+
 **Program Studi:** S1 Teknik Elektro  
 **Universitas:** Telkom University  
 **Topik:** NIOS-V / RISC-V System on Chip Design
