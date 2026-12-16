@@ -1,102 +1,131 @@
-# NIOS-V / RISC-V SoC Design on FPGA Cyclone-V
+# NIOS V / RISC-V SoC Design on FPGA Cyclone-V
 
-### Tutorial Simulasi ModelSim dan Implementasi Custom IP
+### ModelSim Simulation and Custom IP Implementation Tutorial
 
-## 1. Deskripsi
+## 1. Project Overview
 
-Repository ini berisi dokumentasi dan file percobaan perancangan System on Chip (SoC) menggunakan prosesor NIOS-V berbasis arsitektur RISC-V dari Intel-Altera pada FPGA Cyclone-V.
+This repository contains documentation and project files for the design and implementation of a System-on-Chip (SoC) using the NIOS V processor based on the RISC-V architecture on the Intel/Altera Cyclone-V FPGA platform.
 
-Pada percobaan ini, dirancang sebuah sistem SoC yang terdiri dari prosesor NIOS-V, On-Chip Memory, JTAG UART, dan Custom IP yang dibuat menggunakan Verilog HDL.
+The designed SoC consists of a NIOS V processor, On-Chip Memory, JTAG UART, and a custom hardware peripheral (Custom IP) developed using Verilog HDL.
 
-Custom IP berfungsi sebagai antarmuka antara prosesor NIOS-V dengan 10 buah LED pada board FPGA. Pengendalian LED dilakukan melalui program C yang dieksekusi oleh prosesor NIOS-V.
+The Custom IP serves as an interface between the NIOS V processor and 10 LEDs on the FPGA development board. LED control is performed through a C program executed by the NIOS V processor.
 
-Proses perancangan meliputi pembuatan proyek Quartus, integrasi komponen melalui Platform Designer, pembuatan software menggunakan Ashling RiscFree IDE, simulasi menggunakan ModelSim, serta implementasi pada FPGA Cyclone-V.
+The development process covers Quartus project creation, system integration using Platform Designer, software development with Ashling RiscFree IDE, ModelSim simulation, and hardware implementation on the Cyclone-V FPGA board.
 
-## 2. Tujuan Percobaan
+## 2. Project Objectives
 
-1. Memahami perancangan System on Chip menggunakan prosesor NIOS-V berbasis RISC-V.
-2. Membuat Custom IP menggunakan Verilog HDL.
-3. Mengintegrasikan Custom IP dengan prosesor NIOS-V melalui Platform Designer.
-4. Membuat program C menggunakan Ashling RiscFree IDE.
-5. Melakukan simulasi desain SoC menggunakan ModelSim.
-6. Mengimplementasikan desain SoC pada FPGA Cyclone-V.
+The objectives of this project are:
 
-## 3. Software dan Hardware
+1. To understand System-on-Chip design using the NIOS V processor based on the RISC-V architecture.
+2. To develop a Custom IP using Verilog HDL.
+3. To integrate the Custom IP with the NIOS V processor through Platform Designer.
+4. To develop a C program using Ashling RiscFree IDE.
+5. To perform SoC design simulation using ModelSim.
+6. To implement the designed SoC on the Cyclone-V FPGA platform.
+
+## 3. Software and Hardware Requirements
 
 ### Software
+
 - Quartus Prime Lite Edition v25.1
 - Cyclone-V Device Support
-- ModelSim-Altera v18 atau lebih baru
+- ModelSim-Altera v18 or later
 - Ashling RiscFree IDE for Altera
 
 ### Hardware
-- FPGA DE10-Standard berbasis Cyclone-V
-- 10 buah LED pada board FPGA
 
-## 4. Tahapan Perancangan
+- DE10-Standard FPGA Development Board based on Cyclone-V
+- 10 onboard LEDs
 
-Perancangan SoC dilakukan melalui delapan tahapan:
+## 4. Design and Implementation Workflow
 
-| No. | Tahapan |
+The SoC development process consists of the following eight stages:
+
+| No. | Development Stage |
 |---|---|
-| 1 | Membuat proyek Quartus |
-| 2 | Membuat file desain Verilog |
-| 3 | Membuat desain SoC menggunakan Platform Designer |
-| 4 | Menambahkan Custom IP ke dalam SoC |
-| 5 | Membuat program software menggunakan Ashling RiscFree IDE |
-| 6 | Mengisi RAM menggunakan file HEX |
-| 7 | Melakukan simulasi menggunakan ModelSim |
-| 8 | Mengimplementasikan desain pada board FPGA |
+| 1 | Quartus project creation |
+| 2 | Verilog HDL design file creation |
+| 3 | SoC system design using Platform Designer |
+| 4 | Custom IP integration into the SoC |
+| 5 | Software development using Ashling RiscFree IDE |
+| 6 | RAM initialization using a HEX file |
+| 7 | SoC simulation using ModelSim |
+| 8 | FPGA programming and hardware implementation |
 
 ## 5. Video Tutorial
 
-Video tutorial ini menjelaskan proses perancangan SoC menggunakan prosesor NIOS-V berbasis RISC-V, mulai dari pembuatan proyek Quartus hingga implementasi pada FPGA Cyclone-V.
+This video tutorial demonstrates the complete SoC design process using the NIOS V processor based on the RISC-V architecture, starting from Quartus project creation to hardware implementation on the Cyclone-V FPGA platform.
 
-**Link Video Tutorial:**
+**Video Tutorial:**
 
-[Klik di sini untuk menonton video tutorial](https://youtu.be/VhNwVoe7V5U)
+[Watch the NIOS V RISC-V SoC Design Tutorial on YouTube](https://youtu.be/VhNwVoe7V5U)
 
-## 6. File Percobaan
+## 6. Project Files and Source Code
 
-File proyek dan source code hasil percobaan tersedia pada repository ini dengan susunan sebagai berikut:
+The project files and source code are organized as follows:
 
-| File / Folder | Keterangan |
+| File / Directory | Description |
 |---|---|
-| `nyobadeh.qpf` | File utama proyek Quartus |
-| `nyobadeh.qsf` | Konfigurasi proyek Quartus |
-| `CustomIP.v` | Source code Custom IP menggunakan Verilog HDL |
-| `CustomIP_hw.tcl` | File deskripsi Custom IP |
-| `nyobadeh_qsys.qsys` | Konfigurasi sistem SoC pada Platform Designer |
-| `nyobadeh_qsys.sopcinfo` | Informasi konfigurasi sistem SoC |
-| `software/app/hello.c` | Program C untuk mengendalikan LED |
-| `software/app/` | Folder aplikasi software NIOS-V |
-| `software/bsp/` | Board Support Package |
-| `nyobadeh_qsys/testbench/` | File pendukung testbench simulasi |
-| `output_files/nyobadeh.sof` | Hasil kompilasi desain FPGA |
+| `nyobadeh.qpf` | Main Quartus project file |
+| `nyobadeh.qsf` | Quartus project configuration file |
+| `CustomIP.v` | Custom IP source code written in Verilog HDL |
+| `CustomIP_hw.tcl` | Custom IP component description file |
+| `nyobadeh_qsys.qsys` | SoC system configuration file for Platform Designer |
+| `nyobadeh_qsys.sopcinfo` | SoC system information file |
+| `software/app/hello.c` | C program for LED control |
+| `software/app/` | NIOS V software application directory |
+| `software/bsp/` | Board Support Package directory |
+| `nyobadeh_qsys/testbench/` | Simulation testbench support files |
+| `output_files/nyobadeh.sof` | Compiled FPGA configuration file |
 
-## 7. Hasil Percobaan
+## 7. Experimental Results
 
-### A. Simulasi ModelSim
+### A. ModelSim Simulation
 
-Berdasarkan hasil simulasi, keluaran `led_out` menghasilkan nilai `0x155` dan `0x2AA` secara bergantian dengan interval 10 µs.
+Based on the simulation results, the `led_out` signal alternates between `0x155` and `0x2AA` at intervals of 10 µs.
 
-Hasil tersebut sesuai dengan instruksi pada program `hello.c` yang mengirimkan data ke Custom IP melalui prosesor NIOS-V.
+These results are consistent with the instructions in the `hello.c` program, which sends data to the Custom IP through the NIOS V processor.
 
-### B. Implementasi FPGA
+### B. FPGA Hardware Implementation
 
-Desain SoC yang telah dikompilasi diimplementasikan pada board FPGA Cyclone-V untuk menguji pengendalian 10 buah LED melalui Custom IP.
+The compiled SoC design is implemented on the Cyclone-V FPGA development board to verify the functionality of the 10 LED outputs controlled through the Custom IP.
 
-*Dokumentasi hasil simulasi dan implementasi akan ditampilkan pada bagian ini.*
+*Simulation and hardware implementation evidence will be added to this section.*
 
-## 8. Referensi
+## 8. Project Repository and References
 
-Panduan Desain SoC dengan NIOS-V: Simulasi ModelSim dan Implementasi di Cyclone-V.
+### Project Repository
+
+The complete project source code, documentation, and implementation files are available on GitHub:
+
+[NIOS V / RISC-V SoC Design on FPGA Cyclone-V](https://github.com/afdhunian/NIOS-V-RISC-V-SoC-Design-Cyclone-V)
+
+### Learning Materials and Technical References
+
+The learning materials and technical references used in this project were provided by:
+
+**Dr. Rizki Ardianto Priramadhi, S.T., M.T.**
+
+- Academic Profile: [Telkom University](https://rizkia.staff.telkomuniversity.ac.id/)
+- GitHub Profile: [rizki-ap](https://github.com/rizki-ap)
+
+Reference material:
+
+*SoC Design with NIOS V: ModelSim Simulation and Custom IP Implementation on Cyclone-V.*
 
 Telkom University IC-Design Center.
 
 ---
-**Nama:** Muhamad Afdhu
 
-**Program Studi:** S1 Teknik Elektro  
-**Universitas:** Telkom University  
-**Topik:** NIOS-V / RISC-V System on Chip Design
+## 9. Author
+
+**Muhamad Afdhu**
+
+Electrical Engineering Undergraduate Student  
+Telkom University
+
+**Project Topic:** NIOS V / RISC-V System-on-Chip Design on FPGA Cyclone-V
+
+---
+
+*NIOS V / RISC-V SoC Design on FPGA Cyclone-V*
